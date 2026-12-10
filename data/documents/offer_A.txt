@@ -1,0 +1,5 @@
+Proveedor: Proveedor A
+Potencia: 1.200 kW COP
+Precio: USD 185.000
+Entrega: 21 días
+Garantía: 12 meses

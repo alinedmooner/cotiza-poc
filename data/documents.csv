@@ -1,0 +1,5 @@
+doc_id,supplier_id,filename
+A,S1,offer_A.txt
+A2,S1,offer_A2.txt
+B,S2,offer_B.txt
+C,S3,offer_C.txt

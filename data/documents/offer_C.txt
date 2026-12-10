@@ -1,0 +1,5 @@
+Proveedor: Proveedor C
+Potencia: 1.250 kW COP
+Precio: EUR 170.000
+Entrega: 35 días
+Garantía:
