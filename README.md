@@ -22,16 +22,30 @@ uv run cotiza run --data data --out out
 
 La ejecución termina bien (código 0) aunque haya hallazgos de negocio; el código 2 indica un error fatal de datos o de configuración.
 
-## Demo breve
+## Qué es y cómo funciona
 
-Con los datos de ejemplo (`data/`, ficticios) se obtiene este resumen:
+Comparar cotizaciones parece trivial hasta que una viene en kVA y otra en kW, una omite la garantía y otra es la copia exacta de una anterior. La comparación habitual «resuelve» eso asumiendo equivalencias y completando huecos: decide con datos inventados. **cotiza se niega a inventar**: si un dato falta, es ambiguo o no es comparable, lo dice y sigue, en lugar de adivinarlo.
 
-- **A**: cumple la potencia pedida (1.200 kW COP) y cuesta 185.000,00 USD.
-- **A2**: es una copia exacta de A → duplicado, se excluye.
-- **B**: su potencia viene en kVA PRP, así que **no se puede verificar** contra el requisito en kW COP, y no informa garantía. Su precio (160.000,00 USD) se lista, pero sin posición.
-- **C**: cumple la potencia y cuesta 187.000,00 USD (170.000 EUR × 1,10, tasa `FX1`), pero su garantía viene vacía.
+Procesa las ofertas en cinco etapas —**leer, normalizar, verificar, evaluar/comparar y registrar**— sin dependencias de ejecución:
 
-Comparando solo A y C: A es 2.000 USD más barata y entrega 14 días antes. La garantía no se puede comparar porque solo la informa A, así que la decisión final requiere la respuesta de B y C.
+1. Lee las tablas CSV y los documentos guardando la fuente exacta de cada dato (`archivo:línea`).
+2. Detecta duplicados y datos faltantes o con formato no válido.
+3. Evalúa la potencia solo si unidad y régimen coinciden con el requisito; si no, queda `UNVERIFIABLE` y nunca se convierte con un factor asumido.
+4. Convierte monedas solo con una tasa directa registrada y compara por criterio (precio, entrega, garantía), sin puntaje global.
+5. Registra cada decisión en un log con hash encadenado y genera borradores de consulta que **nunca se envían**.
+
+## Los documentos de la demo
+
+Los datos de `data/` son ficticios. El requisito a cumplir es **R1: potencia ≥ 1.200 kW en régimen COP**.
+
+| Doc | Proveedor | Qué trae | Resultado |
+|---|---|---|---|
+| **A** | Proveedor A | 1.200 kW COP · USD 185.000 · 21 días · garantía 12 meses | Activo, `PASS`, elegible para comparar |
+| **A2** | Proveedor A | Copia exacta de A | `DUPLICATE_DOCUMENT`: se excluye por completo |
+| **B** | Proveedor B | 1.500 kVA PRP · USD 160.000 · 14 días · sin línea de garantía | Activo, `UNVERIFIABLE` (kVA≠kW, PRP≠COP), no elegible; su precio se lista sin posición |
+| **C** | Proveedor C | 1.250 kW COP · EUR 170.000 · 35 días · garantía vacía | Activo, `PASS`; 187.000,00 USD (170.000 × 1,10, tasa `FX1`); le falta la garantía |
+
+Comparando solo A y C: A es 2.000 USD más barata y entrega 14 días antes. La garantía no se puede comparar porque solo la informa A. La conclusión honesta no es «gana A», sino **«A lidera en lo comparable; la decisión final requiere la respuesta de B y C»**, y para eso quedan generados los borradores de consulta de B y C.
 
 ## Qué genera y cómo leerlo
 
