@@ -1,0 +1,4 @@
+Proveedor: Proveedor Hotel
+Potencia: 1.600 kW COP
+Precio: USD 210.000
+Entrega: 30 días

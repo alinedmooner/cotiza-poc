@@ -1,0 +1,5 @@
+Proveedor: Proveedor Golf
+Potencia: 1.400 kW COP
+Precio: GBP 120.000
+Entrega: 18 días
+Garantía: 12 meses

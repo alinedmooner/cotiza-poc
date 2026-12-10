@@ -1,0 +1,5 @@
+Proveedor: Proveedor Charlie
+Potencia: 1.199,99 kW COP
+Precio: USD 150.000
+Entrega: 10 días
+Garantía: 12 meses

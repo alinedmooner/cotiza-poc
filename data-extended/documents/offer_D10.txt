@@ -1,0 +1,5 @@
+Proveedor: Proveedor Alfa
+Potencia: 1.300 kW COP
+Precio: USD 200.001
+Entrega: 20 días
+Garantía: 12 meses
