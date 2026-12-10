@@ -32,6 +32,10 @@ class RuleContext:
     fx_rates: tuple[FxRate, ...]
 
 
+def duplicate_map(ctx: RuleContext) -> dict[str, str]:
+    return _duplicate_of(ctx)
+
+
 def _duplicate_of(ctx: RuleContext) -> dict[str, str]:
     """doc_id duplicado -> doc_id original (el menor), dentro del mismo proveedor."""
     groups: dict[tuple[str, str], list[str]] = {}
