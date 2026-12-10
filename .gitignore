@@ -1,0 +1,10 @@
+.venv/
+out/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Especificaciones locales: no se suben al repositorio
+cotiza_especificacion_poc.md
+cotiza_herramientas.md
