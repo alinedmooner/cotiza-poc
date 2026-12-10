@@ -1,0 +1,5 @@
+Proveedor: Proveedor Delta
+Potencia: 2.000 kVA COP
+Precio: USD 140.000
+Entrega: 10 días
+Garantía: 12 meses

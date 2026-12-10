@@ -1,0 +1,5 @@
+Proveedor: Proveedor Eco
+Potencia: 1.500 kW PRP
+Precio: USD 145.000
+Entrega: 12 días
+Garantía: 12 meses

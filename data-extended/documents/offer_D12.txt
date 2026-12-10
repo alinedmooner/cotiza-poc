@@ -1,0 +1,4 @@
+Proveedor: Proveedor Charlie
+Potencia: 1.300
+Precio: USD 100.000
+Garantía: 12 meses

@@ -1,0 +1,5 @@
+Proveedor: Proveedor Bravo
+Potencia: 1.300 kW COP
+Precio: USD 1,200.50
+Entrega: 9 días
+Garantía: 6 meses

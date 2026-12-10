@@ -1,0 +1,5 @@
+Proveedor: Proveedor Eco
+Potencia: 1.800 kW ESP
+Precio: US$ 99.000
+Entrega: 3 semanas
+Garantía: 1 años

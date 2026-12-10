@@ -47,6 +47,14 @@ Los datos de `data/` son ficticios. El requisito a cumplir es **R1: potencia ≥
 
 Comparando solo A y C: A es 2.000 USD más barata y entrega 14 días antes. La garantía no se puede comparar porque solo la informa A. La conclusión honesta no es «gana A», sino **«A lidera en lo comparable; la decisión final requiere la respuesta de B y C»**, y para eso quedan generados los borradores de consulta de B y C.
 
+## Dataset amplio para pruebas
+
+`data-extended/` trae 8 proveedores y 14 documentos que cubren todos los bordes de las reglas (umbral exacto y fallo por 0,01, kVA, regímenes distintos o ausentes, duplicado con variaciones de formato, copia de otro proveedor, GBP sin tasa, errores de formato y empates en los rankings). Se ejecuta igual y la suite lo afirma en `tests/integration/test_pipeline_extended.py`:
+
+```bash
+uv run cotiza run --data data-extended --out out-extended
+```
+
 ## Qué genera y cómo leerlo
 
 Todo queda en la carpeta indicada con `--out`:

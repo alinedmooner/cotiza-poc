@@ -1,0 +1,5 @@
+Proveedor: Proveedor Foxtrot
+Potencia: 1.500 kW
+Precio: EUR 130.000
+Entrega: 15 días
+Garantía: 18 meses
