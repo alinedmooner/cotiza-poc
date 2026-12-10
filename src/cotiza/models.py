@@ -100,6 +100,45 @@ class NormalizedField:
 
 
 @dataclass(frozen=True, slots=True)
+class Supplier:
+    supplier_id: str
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
+class Requirement:
+    requirement_id: str
+    field: str
+    operator: str
+    value: Decimal
+    unit: PowerUnit
+    regime: Regime | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class FxRate:
+    rate_id: str
+    from_ccy: str
+    to_ccy: str
+    rate: Decimal
+    source: str
+    note: str
+
+
+@dataclass(frozen=True, slots=True)
+class NormalizedDocument:
+    doc_id: str
+    supplier_id: str
+    filename: str
+    fields: tuple[NormalizedField, ...]
+    readable: bool = True
+    canonical_text: str | None = None
+
+    def field(self, name: str) -> NormalizedField | None:
+        return next((item for item in self.fields if item.field == name), None)
+
+
+@dataclass(frozen=True, slots=True)
 class Finding:
     code: FindingCode
     severity: Severity

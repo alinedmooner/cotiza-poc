@@ -1,0 +1,2 @@
+requirement_id,field,operator,value,unit,regime
+R1,power,>=,1200,kW,COP

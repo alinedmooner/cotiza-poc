@@ -1,0 +1,4 @@
+Proveedor: Proveedor B
+Potencia: 1.500 kVA PRP
+Precio: USD 160.000
+Entrega: 14 días
