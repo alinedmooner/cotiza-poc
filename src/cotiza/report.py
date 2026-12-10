@@ -180,12 +180,18 @@ def build_report(result) -> str:  # noqa: ANN001 - PipelineResult, evita import 
     lines.append("## Qué no se puede concluir")
     lines.append("")
     blockers = _blockers(result)
+    price_ranked = {
+        entry.doc_id
+        for comp in result.comparisons
+        if comp.criterion == "price"
+        for entry in comp.entries
+    }
     if blockers:
         for doc_id in sorted(blockers):
             price = result.prices_usd.get(doc_id)
-            price_text = (
-                f" Precio listado sin posición: {format_usd(price)}." if price is not None else ""
-            )
+            price_text = ""
+            if price is not None and doc_id not in price_ranked:
+                price_text = f" Precio listado sin posición: {format_usd(price)}."
             lines.append(f"- **{doc_id}**: {'; '.join(blockers[doc_id])}.{price_text}")
     else:
         lines.append("- Nada: todos los documentos activos son comparables en todo.")
@@ -223,12 +229,14 @@ def _blockers(result) -> dict[str, list[str]]:  # noqa: ANN001
             if (
                 finding.doc_id == document.doc_id
                 and finding.code is not FindingCode.DUPLICATE_DOCUMENT
+                # La potencia no verificable ya la explica su evaluación.
+                and not any(finding.message in reason for reason in reasons)
             ):
                 reasons.append(finding.message)
         if document.doc_id in compared and document.doc_id not in price_docs:
             reasons.append("sin precio comparable en USD")
         if reasons:
-            blockers[document.doc_id] = reasons
+            blockers[document.doc_id] = list(dict.fromkeys(reasons))
     return blockers
 
 

@@ -51,6 +51,12 @@ def test_outputs_and_report(tmp_path: Path) -> None:
     assert "187.000,00 USD" in report
     assert "185.000,00 USD" in report
     assert "seq" in report
+    no_conclusion = report.split("## Qué no se puede concluir", 1)[1]
+    line_b = next(line for line in no_conclusion.splitlines() if "**B**" in line)
+    line_c = next(line for line in no_conclusion.splitlines() if "**C**" in line)
+    assert "sin posición: 160.000,00 USD" in line_b
+    # C sí tiene posición en precio; solo le falta la garantía.
+    assert "sin posición" not in line_c
     draft_b = (out / "drafts" / "consulta_B.md").read_text(encoding="utf-8")
     assert "BORRADOR – NO ENVIADO" in draft_b
     assert "kW" in draft_b and "COP" in draft_b and "garantía" in draft_b.casefold()
